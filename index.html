@@ -1,129 +1,235 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Ambika Jewellery AI Setup</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambika Jewellery - React Error</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #111;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
-    color: white;
+    background: #090909;
+    color: #fff;
+    font-family: Arial, sans-serif;
 }
 
-.modal {
-    background: #1c1c1c;
-    border: 1px solid #c9a45c;
-    padding: 30px;
-    width: 350px;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 0 25px #c9a45c33;
+/* React Error Overlay */
+.error-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.96);
+    padding: 35px;
+    overflow-y: auto;
 }
 
-.icon {
-    background: #ff4444;
-    color: white;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    font-size: 40px;
-    margin: auto;
-    line-height: 55px;
+.error-window {
+    max-width: 950px;
+    margin: 30px auto;
+    background: #181818;
+    border: 1px solid #444;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 50px #ff000022;
 }
 
-h2 {
-    color: #d6b36a;
+.top-bar {
+    background: #d92d36;
+    padding: 17px 22px;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-p {
-    color: #aaa;
-    line-height: 1.5;
+.top-bar span {
+    float: right;
+    font-size: 12px;
 }
 
-.error {
-    background: #292020;
+.error-content {
+    padding: 28px;
+}
+
+.error-label {
+    color: #ff5555;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 14px 0;
+    color: #fff;
+}
+
+.message {
     color: #ff7777;
-    padding: 15px;
-    text-align: left;
-    line-height: 2;
-    font-size: 13px;
+    font-family: monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    background: #251718;
+    border-left: 4px solid #e53945;
+    padding: 18px;
     margin: 20px 0;
-    border-radius: 5px;
-}
-
-button {
-    background: #d6b36a;
-    border: none;
-    padding: 12px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    margin: 5px;
-}
-
-.close {
-    background: #444;
-    color: white;
 }
 
 h3 {
-    color: #d6b36a;
-    letter-spacing: 2px;
-    margin-top: 25px;
+    font-size: 14px;
+    color: #ddd;
+    margin-top: 30px;
+}
+
+.stack {
+    background: #101010;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 17px;
+    color: #aaa;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+    overflow-x: auto;
+}
+
+.code {
+    background: #101010;
+    border: 1px solid #333;
+    padding: 18px;
+    color: #bbb;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-x: auto;
+}
+
+.red {
+    color: #ff6565;
+}
+
+.yellow {
+    color: #e8c36c;
+}
+
+.blue {
+    color: #78aaff;
+}
+
+.bottom {
+    border-top: 1px solid #333;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888;
+    font-size: 12px;
+}
+
+button {
+    background: #d93840;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff4545;
+}
+
+@media(max-width:600px) {
+    .error-screen {
+        padding: 10px;
+    }
+    .error-content {
+        padding: 18px;
+    }
+    h1 {
+        font-size: 21px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="modal" id="modal">
+<div class="error-screen" id="errorScreen">
 
-    <div class="icon">!</div>
+<div class="error-window">
 
-    <h2>AI Model Setup Error</h2>
-
-    <p>
-        Something went wrong while setting up
-        the AI Jewellery Model.
-    </p>
-
-    <div class="error" id="error">
-        Error Code: AI-500<br>
-        Database: Not Connected<br>
-        AI Model: Not Initialized<br>
-        Server: Connection Failed
+    <div class="top-bar">
+        <span>DEVELOPMENT MODE</span>
+        ✕ Application Error
     </div>
 
-    <button onclick="retrySetup()">Retry Setup</button>
-    <button class="close" onclick="closeModal()">Close</button>
+    <div class="error-content">
 
-    <h3>AMBIKA JEWELLERY</h3>
+        <div class="error-label">
+            REACT APPLICATION ERROR
+        </div>
 
+        <h1>Something went wrong!</h1>
+
+        <div class="message">
+            Error: Failed to initialize AI Jewellery Model.
+            <br>
+            TypeError: Cannot read properties of undefined
+            (reading 'modelConfig')
+        </div>
+
+        <h3>ERROR DETAILS</h3>
+
+        <div class="stack">
+            <div class="red">✕ AI Model Initialization Failed</div>
+            <div>✕ Database Connection Error</div>
+            <div>✕ API Configuration Missing</div>
+            <div>✕ Model Configuration Undefined</div>
+            <div>✕ Server Response: 500 Internal Server Error</div>
+        </div>
+
+        <h3>COMPONENT STACK</h3>
+
+        <div class="stack">
+            at AIModelSetup (src/components/AIModelSetup.jsx:42:15)<br>
+            at JewelleryDashboard (src/pages/Dashboard.jsx:18:10)<br>
+            at App (src/App.jsx:12:5)<br>
+            at renderWithHooks (react-dom.development.js)<br>
+            at updateFunctionComponent (react-dom.development.js)
+        </div>
+
+        <h3>SOURCE CODE PREVIEW</h3>
+
+        <div class="code">
+            <span class="blue">const</span> model = aiConfig.<span class="red">modelConfig</span>;<br>
+            <span class="blue">const</span> response = <span class="yellow">await</span> initializeAI(model);<br><br>
+            <span class="red">// ERROR: modelConfig is undefined</span><br>
+            <span class="red">TypeError: Initialization Failed</span>
+        </div>
+
+    </div>
+
+    <div class="bottom">
+        <span>AMBIKA JEWELLERY | React Development Server</span>
+        <button onclick="retryError()">Retry Application</button>
+    </div>
+
+</div>
 </div>
 
 <script>
-function retrySetup() {
-    document.getElementById("error").innerHTML =
-    "Checking Server...<br>Please Wait...";
+function retryError() {
+    const button = document.querySelector("button");
+
+    button.innerText = "Reconnecting...";
 
     setTimeout(function() {
-        document.getElementById("error").innerHTML =
-        "Error Code: AI-500<br>" +
-        "Database: Connection Failed<br>" +
-        "AI Model: Not Initialized<br>" +
-        "Server: Connection Failed";
-        
-        alert("AI Setup Failed! Please check server configuration.");
+        button.innerText = "Retry Application";
+        alert("Application Error: AI Model Initialization Failed!");
     }, 2000);
-}
-
-function closeModal() {
-    document.getElementById("modal").style.display = "none";
 }
 </script>
 
